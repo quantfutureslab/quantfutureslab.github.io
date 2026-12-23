@@ -1,25 +1,16 @@
-// Tema de la noche: suena en el reproductor oficial de YouTube y las luces siguen su reloj, pulso por pulso.
-// Medido sobre el tema entero: 130 por minuto, primer tiempo en 0,28 s. Golpes de bombo de cada compás (4 por compás);
-// en los dos cortes (compases 28 a 35 y 60 a 68) no hay bombo: las luces siguen con un pulso más suave.
-export const TEMA={id:'4oSjO9FP5t4',bpm:130,inicio:.28};
-const NORMAL='1111',ESP={0:'0000',1:'0000',2:'0000',3:'0001',10:'1110',11:'0001',18:'1110',57:'1110',58:'1110',68:'0001',82:'1110',83:'0001',90:'1110'},
- CORTES=[[28,36],[60,69]],enCorte=c=>CORTES.find(([a,b])=>c>=a&&c<b),
- golpe=n=>{if(n<0)return 0;const c=n>>2,q=n%4;if(c>=92)return .3;if(ESP[c]?.[q]==='1')return 1;if(enCorte(c))return .42;if(c>=36&&c<43)return q===3?.35:1;return ESP[c]?.35:+NORMAL[q]},
- energia=p=>{const c=p/4,k=enCorte(c);if(c<4)return .55+c*.08;if(k)return .78+.2*(c-k[0])/(k[1]-k[0]);return c>=92?.7:1},
- evento=n=>{if(n%4)return null;const c=n>>2,k=enCorte(c);if([4,36,69,84].includes(c))return'bajada';if(k)return c===k[0]?'corte':(c-k[0])%2?null:'aire';return[12,20,44,52,76,88].includes(c)?'frase':null};
+// "Valle Arriba": tema original hecho para esta página. 128 por minuto, 96 compases, tres bajadas.
+// Las luces conocen el arreglo compás por compás y además leen el audio en vivo.
+export const TEMA={src:'valle-arriba.mp3',bpm:128,compases:96};
+const CORTES=[[28,36],[60,68]],enCorte=c=>CORTES.find(([a,b])=>c>=a&&c<b),FILL=new Set([11,19,27,43,51,59,75,83]),mod=(n,m)=>((n%m)+m)%m,comp=n=>mod(Math.floor(n/4),96),
+ golpe=n=>{const c=comp(n),q=mod(n,4);if(enCorte(c))return .42;if(c===3||c===95)return q<2?1:.35;return FILL.has(c)&&q===3?.35:1},
+ energia=p=>{const c=mod(p/4,96),k=enCorte(c);if(c<4)return .6+c*.1;if(k)return .76+.22*(c-k[0])/8;return c>=20&&c<28||c>=52&&c<60||c>=84?.88:1},
+ evento=n=>{if(mod(n,4))return null;const c=comp(n),k=enCorte(c);if(c===4||c===36||c===68)return'bajada';if(k)return c===k[0]?'corte':(c-k[0])%2?null:'aire';return[12,20,44,52,76,84].includes(c)?'frase':null};
 export function tema({caja,cambio}){
- const inicio=TEMA.inicio;
- let P,base=0,t0=0,ult=-1,listo;const f=new Uint8Array(128),seg=60/TEMA.bpm;
- const reloj=()=>{const c=P?.getCurrentTime?.()??0,n=performance.now()/1000;if(c!==ult){const est=base+(n-t0);ult=c;if(Math.abs(c-est)>.25){base=c;t0=n}else base+=(c-est)*.12}return base+(n-t0)};
- const api=()=>new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.append(s)});
- const O={on:false,
-  toca(v){if(!v){O.on=false;P?.pauseVideo?.();caja.hidden=true;return Promise.resolve(true)}
-   caja.hidden=false;if(listo)return listo.then(k=>{if(k)P.playVideo();return k});
-   const m=document.createElement('iframe');m.width=300;m.height=200;m.title="Can't Decide, Max Dean, Luke Dean y Locky, en YouTube";m.allow='autoplay; encrypted-media; picture-in-picture';m.referrerPolicy='strict-origin-when-cross-origin';m.src=`https://www.youtube.com/embed/${TEMA.id}?enablejsapi=1&autoplay=1&playsinline=1&loop=1&playlist=${TEMA.id}&rel=0&origin=${encodeURIComponent(location.origin)}`;caja.querySelector('.tv').replaceChildren(m);
-   return listo=new Promise(ok=>{const cae=setTimeout(()=>{caja.hidden=true;ok(false)},7000);api().then(()=>{P=new YT.Player(m,{events:{onReady(){clearTimeout(cae);P.playVideo();O.on=true;t0=performance.now()/1000;cambio(true);ok(true)},onError(){clearTimeout(cae);caja.hidden=true;ok(false)},onStateChange(e){if(e.data===0){P.seekTo(0);P.playVideo();return}O.on=e.data!==2&&!caja.hidden;if(e.data===1){base=P.getCurrentTime();t0=performance.now()/1000;ult=base}cambio(O.on)}}})}).catch(()=>{clearTimeout(cae);caja.hidden=true;ok(false)})})},
-  pulso(){return(reloj()-inicio)/seg},
-  golpe,energia,evento,platillo:p=>enCorte(p/4)?.55:(Math.floor(p/4)%2)?1:.65,
-  leer(){const p=Math.max(0,O.pulso()),k=p%1,s=(p*4)%1,n16=Math.floor(p*4),of=(p+.5)%1,comp=Math.floor(p/4),fr=Math.floor(p/32);const kick=golpe(Math.floor(p))*Math.exp(-k*4.6),hat=Math.exp(-of*6),d16=Math.exp(-s*3.2);
-   for(let i=0;i<128;i++){const u=i/64,az=Math.abs(Math.sin((n16*7.13+i*3.7)*1.9)),gr=Math.exp(-u*7),me=Math.exp(-Math.pow((u-.38-.1*Math.sin(comp*1.7))*5.5,2)),ag=Math.max(0,u-.5);f[i]=Math.min(255,255*(gr*(.25+.75*kick)+me*(.22+.6*az*d16)+ag*(.12+1.1*hat*az)+.05))}
-   return{f,bajo:kick,compas:comp,frase:fr,pulso:Math.floor(p)}}};
+ const a=new Audio();a.src=TEMA.src;a.loop=true;a.preload='none';let A,an,g,base=0,t0=0,ult=-1,f=new Uint8Array(1024),sal=new Uint8Array(128);const seg=60/TEMA.bpm;
+ const reloj=()=>{const c=a.currentTime,n=performance.now()/1000;if(c!==ult){const e=base+(n-t0);ult=c;if(Math.abs(c-e)>.12){base=c;t0=n}else base+=(c-e)*.1}return a.paused?c:base+(n-t0)-(A?.outputLatency||0)};
+ const O={on:false,golpe,energia,evento,platillo:p=>enCorte(comp(p))?.55:1,pulso:()=>reloj()/seg,
+  async toca(v){if(!v){O.on=false;caja.hidden=true;if(g){g.gain.setTargetAtTime(0,A.currentTime,.09);setTimeout(()=>O.on||a.pause(),420)}else a.pause();return true}
+   if(!A){A=new(window.AudioContext||window.webkitAudioContext)();an=A.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.62;an.minDecibels=-78;an.maxDecibels=-14;g=A.createGain();g.gain.value=0;A.createMediaElementSource(a).connect(an);an.connect(g);g.connect(A.destination)}
+   try{const r=A.resume(),p=a.play();await r;await p}catch(e){caja.hidden=true;return false}g.gain.cancelScheduledValues(0);g.gain.setTargetAtTime(.85,A.currentTime,.08);base=a.currentTime;t0=performance.now()/1000;O.on=true;caja.hidden=false;cambio(true);return true},
+  leer(){an.getByteFrequencyData(f);for(let i=0;i<128;i++){const x=1.5*Math.pow(330,Math.min(1,i/64)),b=Math.max(1,Math.floor(x)),e=Math.max(b+1,Math.floor(x*1.09));let m=0;for(let j=b;j<e&&j<1024;j++)m=Math.max(m,f[j]);sal[i]=Math.min(255,Math.pow(m/255,1.9)*255*(.8+i/110))}return{f:sal}}};
  return O}
