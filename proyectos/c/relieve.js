@@ -1,5 +1,5 @@
 // Imágenes con relieve: cada <figure class="rel"> usa su mapa de profundidad para moverse en 3D con el puntero y el scroll.
-{const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}',
+{const quieto=window.QUIETO??((()=>{try{return localStorage.getItem('movimiento')!=='1'}catch{return true}})()&&matchMedia('(prefers-reduced-motion:reduce)').matches),VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}',
 FS=`precision highp float;varying vec2 v;uniform sampler2D I,Z,J;uniform float k2;uniform vec2 o,e,d;uniform float f,t,g;uniform int m;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),q.x),q.y);}

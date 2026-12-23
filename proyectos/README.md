@@ -13,4 +13,4 @@ No necesitan instalación: son HTML, CSS y JavaScript. `c/relieve.js` mueve cada
 
 - Escenas 3D hechas en Blender. Aceitunas: "IridescentDishWithOlives", Eric Chadwick, CC BY 4.0, modificado.
 - Fotos de interiores en `halloway-bend/`: Jarosław Ceborski y Rhema Kallianpur, CC0.
-- Animación: GSAP y Lenis. Tipografías: Anybody, Hanken Grotesk, Gloock, Josefin Sans, Instrument Sans, Marcellus y Karla (SIL OFL).
+- 3D y animación: Three.js, GSAP y Lenis. En Nébula Sur, "Can't Decide" (Max Dean, Luke Dean, Locky) suena desde el reproductor oficial de YouTube; si no está disponible, suena música original generada en el navegador. Tipografías: Anybody, Hanken Grotesk, Gloock, Josefin Sans, Instrument Sans, Marcellus y Karla (SIL OFL).
