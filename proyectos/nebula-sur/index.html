@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nébula Sur Medellín</title>
-<meta name="theme-color" content="#0b0510"><link rel="icon" href="data:,"><link rel="preload" as="image" href="../img/club_sala.webp"><link rel="stylesheet" href="../c/base.css">
+<meta name="theme-color" content="#0b0510"><link rel="icon" href="data:,"><link rel="preload" as="image" href="../img/club_sala.webp"><link rel="stylesheet" href="../c/base.css?v=8">
 <style>@font-face{font-family:Any;src:url(../c/anybody-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}@font-face{font-family:Hk;src:url(../c/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--n:#0a0410;--t:#fdeee6;--s:#d3b9c6;--l:#58304c;--r:#ff4a86;--a:#ffb87a;--m:max(20px,calc((100vw - 1160px)/2))}
 body{background:var(--n);color:var(--t);font:400 17px/1.55 Hk,system-ui,sans-serif}h1,h2,h3,.an{font-family:Any,Impact,sans-serif;font-weight:750;font-stretch:122%;line-height:1;letter-spacing:-.015em}h2{font-size:clamp(28px,3.1vw,46px)}:focus-visible{outline:3px solid var(--a);outline-offset:4px}
@@ -29,8 +29,8 @@ footer{background:linear-gradient(transparent,rgba(10,4,16,.92) 45%);padding:90p
 <section class="p k"><div class="dos"><h2>Antes de venir</h2><dl><div><dt>Ingreso</dt><dd>Mayores de 18 años, con documento físico. Última entrada a las 2:30 a. m.</dd></div><div><dt>Horario</dt><dd>De 9 p. m. a 4 a. m. La terraza abre a las 7 p. m.</dd></div><div><dt>Ropa</dt><dd>Ven cómodo para bailar. No se entra en chanclas.</dd></div><div><dt>Accesibilidad</dt><dd>Entrada sin escalones y mesas bajas. Avísanos al reservar.</dd></div></dl></div></section>
 <section class="u"><h2>Nos vemos adentro</h2><a class="b" href="#mesas">Reservar mesa</a></section></main>
 <footer><span>El Poblado, Medellín</span><span>+57 300 555 0142</span><span>El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</span><small>Diseño conceptual de Ezequiel Montoya. Marca, agenda y precios ficticios.</small></footer>
-<script src="../c/gsap.min.js"></script><script src="../c/ScrollTrigger.min.js"></script><script src="../c/lenis.min.js"></script><script src="../c/mov.js"></script><script src="../c/relieve.js"></script>
-<script type="module">import{club,musica}from'./club.js';import{tema}from'./tema.js';
+<script src="../c/gsap.min.js"></script><script src="../c/ScrollTrigger.min.js"></script><script src="../c/lenis.min.js"></script><script src="../c/mov.js?v=8"></script><script src="../c/relieve.js?v=8"></script>
+<script type="module">import{club,musica}from'./club.js?v=8';import{tema}from'./tema.js?v=8';
 const E=[['Vie 8','Bajo la Comuna','DJ Marea, Lina Kross',45,'#ff3f8e','#ffb066'],['Sáb 9','Orquídea Negra','Valle Bajo, Sor Clave',60,'#8a4dff','#ff5fc8'],['Vie 15','Acetato','Salsa y house en vinilo',40,'#ff5a2e','#ffd36b'],['Sáb 16','Neblina','Tomás Aire, DJ Marea',60,'#2f8bff','#8ff0e6'],['Sáb 23','Teleférico','Cierre en la terraza',55,'#12c98b','#e6f07a']];
 $('ev').innerHTML=E.map((e,i)=>`<li><button aria-pressed="${!i}"><time>${e[0]}</time><h3>${e[1]}</h3><small>${e[2]}</small><span class="q">$${e[3]}.000</span></button></li>`).join('');
 const H=document.querySelector('.h h1'),LA=[...$('lat').children];let hp=0,lp=-1;
